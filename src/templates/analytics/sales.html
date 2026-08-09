@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Sales Analytics{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>Sales Analytics</h1>
+        <p>This is a simple sales analytics page.</p>
+    </div>
+</div>
+<div class="row">
+    <div class="col">
+        <p>Recientes</p>
+        <ol>
+            {% for order in recent_orders %}
+            <li>
+                {{order.id}} - {{order.status}} - {{order.total}}
+            </li>
+            {% endfor %}    
+        </ol>
+    </div>
+        <div class="col">
+        <p>Enviadas</p>
+        <ol>
+            {% for order in shipped_orders %}
+            <li>
+                {{order.id}} - {{order.status}} - {{order.total}}
+            </li>
+            {% endfor %}    
+        </ol>
+    </div>
+        <div class="col">
+        <p>Pagadas</p>
+        <ol>
+            {% for order in paid_orders %}
+            <li>
+                {{order.id}} - {{order.status}} - {{order.total}}
+            </li>
+            {% endfor %}    
+        </ol>
+    </div>
+</div>
+
+{% endblock %}

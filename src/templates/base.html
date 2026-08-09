@@ -1,0 +1,32 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include 'base/css.html' %}
+    <title>{% block title %}{% endblock %}</title>
+</head>
+<body>
+    {% include 'base/navbar.html' %}
+    <div class="container">
+        {% if messages %}
+            <div class="alert alert-success messages">
+
+                {% for message in messages %}
+                <span {% if message.tags %} class="{{ message.tags }}"{% endif %}>
+                    {{ message }}
+                    <br>
+                </span>
+                {% endfor %}
+                {% endif %}
+            </div>
+        {% block content %}{% endblock %}
+    </div>
+
+    {% include 'base/js.html' %}
+    {% block scripts %}
+    {% endblock %}
+</body>
+</html>

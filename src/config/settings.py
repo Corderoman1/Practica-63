@@ -41,7 +41,17 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "analytics.apps.AnalyticsConfig",
+    "billing.apps.BillingConfig",
+    "carts.apps.CartsConfig",
+    "products.apps.ProductsConfig",
+    "addresses.apps.AddressesConfig",
+    "order.apps.OrderConfig",
+    "accounts.apps.AccountsConfig",
+    
 ]
+
+
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -145,6 +155,9 @@ CELERY_WORKER_LOG_LEVEL = os.getenv("CELERY_WORKER_LOG_LEVEL", "info")
 # Storages
 # https://docs.djangoproject.com/en/6.0/ref/settings/#storages
 STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
     },
@@ -155,6 +168,8 @@ STORAGES = {
 STATIC_URL = "/static/"
 STATICFILES_DIRS = ["/public", os.path.join(BASE_DIR, "..", "public")]
 STATIC_ROOT = "/public_collected"
+# MEDIA_URL = '/media/'
+# MEDIA_ROOT = BASE_DIR / 'media'
 
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/
