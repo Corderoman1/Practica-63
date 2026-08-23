@@ -3,6 +3,8 @@
 {% block title %}Sales Analytics{% endblock %}
 
 {% block content %}
+
+
 <div class="row">
     <div class="col-12">
         <h1>Sales Analytics</h1>
@@ -42,4 +44,79 @@
     </div>
 </div>
 
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<script>
+  
+
+  $(document).ready(function(id, type) {
+
+    const ctx = document.getElementById('thisWeekSales');
+    function renderChart(id, data, labels, bgColor){
+        var ctx = $('#' + id);
+        var my_chart = new Chart(ctx, {
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Ventas',
+            type: 'bar',
+            data: data,
+            backgroundColor: bgColor,
+            borderWidth: 1
+          },
+          {
+            label: 'Meta de Ventas',
+            type: 'line',
+            data: [50,50,50,50,50,50,50],
+            backgroundColor: 'rgb(0, 255, 0)',
+            borderWidth: 3
+          }
+        ]
+        },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+    }
+
+
+    function getSalesData(id, type){
+      var url = '/analytics/sales/graph/';
+      var method = 'GET';
+      var data = {"type": type};
+        $.ajax({
+            url: url,
+            method: method,
+            data: data,
+            success: function(response){
+                renderChart(id, response.data, response.labels, response.bgColor);
+                console.log(response.data);
+            },
+            error: function(error){
+                console.log(error);
+            }
+        });
+    }
+    var chartToRender = $('.renderChart');
+    $.each(chartToRender, function(index, chart){
+        var $this = $(this);
+        if ($this.attr("id") && $this.attr("data-type")){
+            getSalesData($this.attr("id"), $this.attr("data-type"));
+        }
+    })
+
+});
+
+
+</script>
+<div class="row">
+  <canvas class="renderChart" id="thisWeekSales" data-type ="week" width="400" height="400"></canvas>
+</div>
 {% endblock %}
