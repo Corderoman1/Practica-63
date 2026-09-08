@@ -8,7 +8,7 @@ from django.urls import reverse
 from django.utils import timezone
 import os
 
-
+User = settings.AUTH_USER_MODEL
 
 
 def upload_image_path(instance, filepath):
