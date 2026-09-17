@@ -4,4 +4,18 @@
 
 {% block content %}
     {% include "test_templates/object_detail.html" with object_title="titulo desde detail_view" price=my_number created_at=today %}
+
+    <h2>Elementos rojos alternados por impares</h2>
+    <ul>
+        {% for elemento in my_list %}
+            <li {% if forloop.counter|add:1|divisibleby:2 %}class="red-text"{% endif %}>{{ elemento }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Elementos rojos alternados por Pares</h2>
+    <ul>
+        {% for elemento in my_list %}
+            <li {% if forloop.counter|divisibleby:2 %}class="red-text"{% endif %}>{{ elemento }}</li>
+        {% endfor %}
+    </ul>
 {% endblock %}
