@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title %}Mi titulo desde el base{% endblock %}
+    </title>
+    <style>
+        .red-text {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    {% include "test_templates/messages.html" %}
+    {% block content %}
+    {% endblock %}
+    
+</body>
+</html>

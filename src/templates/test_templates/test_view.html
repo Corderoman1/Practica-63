@@ -1,0 +1,51 @@
+<h1>{{ title | title }}</h1>
+<h1>{{ title | lower }}</h1>
+<h1>{{ title | upper }}</h1>
+<h1>{{ title | upper }}</h1>
+
+
+<p>{{ my_number | add:"10" }}</p>
+<p>{{ my_number | add:my_number2 }}</p>
+
+<p>{{ today | date:"F j, Y" }}</p>
+<style>
+    .red-text {
+        color: red;
+    }
+</style>
+
+<h2>Primer Elemento en rojo</h2>
+<ul>
+    {% for item in my_list %}
+        <li {% if forloop.first %}class="red-text"{% endif %}>{{ item }}</li>
+    {% endfor %}
+</ul>
+
+<h2>Elementos rojos alternados por impares</h2>
+<ul>
+    {% for item in my_list %}
+        <li {% if forloop.counter|add:1|divisibleby:2 %}class="red-text"{% endif %}>{{ item }}</li>
+    {% endfor %}
+</ul>
+
+<h2>Elementos rojos alternados por pares</h2>
+<ul>
+    {% for item in my_list %}
+        <li {% if forloop.counter|divisibleby:2 %}class="red-text"{% endif %}>{{ item }}</li>
+    {% endfor %}
+</ul>
+
+<h2>Elementos rojos alternados usando Cicle</h2>
+<ul>
+    {% for item in my_list %}
+        <li class = '{% cycle "red-text" " "%}'>{{ forloop.counter }}-{{ item }}</li>
+    {% endfor %}
+</ul>
+
+<h2>Elementos rojos alternados usando Cicle ejemplo 2</h2>
+<ul>
+    {% for item in my_list %}
+        <li class = '{% cycle "red-text" " " " " " "%}'>{{ forloop.counter }}-{{ item }}</li>
+    {% endfor %}
+</ul>
+

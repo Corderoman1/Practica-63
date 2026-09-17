@@ -48,6 +48,8 @@ INSTALLED_APPS = [
     "addresses.apps.AddressesConfig",
     "order.apps.OrderConfig",
     "accounts.apps.AccountsConfig",
+    "forms_test.apps.FormsTestConfig", #<----------
+    "test_templates.apps.TestTemplatesConfig",
     
 ]
 

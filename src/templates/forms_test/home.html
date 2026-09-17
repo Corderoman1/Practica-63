@@ -1,0 +1,6 @@
+<h1>Formulario de búsqueda</h1>
+<form method="POST">
+    {{ form.as_p }}
+    {% csrf_token %}
+    <button type="submit">Submit</button>
+</form>

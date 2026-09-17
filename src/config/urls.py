@@ -26,6 +26,8 @@ urlpatterns = [
     path("analytics/", include("analytics.urls")),
     path("admin/", admin.site.urls),
     path("accounts/", include("accounts.urls")),
+    path("home/", include("forms_test.urls")),
+    path("test_templates/", include("test_templates.urls")),
 ]
 if not settings.TESTING:
     urlpatterns = [

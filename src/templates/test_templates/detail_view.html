@@ -1,0 +1,7 @@
+{% extends "test_templates/base.html" %}
+
+{% block title %}Detalles del objeto{% endblock %}
+
+{% block content %}
+    {% include "test_templates/object_detail.html" with object_title="titulo desde detail_view" price=my_number created_at=today %}
+{% endblock %}

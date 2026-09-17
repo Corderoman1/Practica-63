@@ -1,0 +1,15 @@
+{% extends "test_templates/base.html" %}
+
+{% block title %}Mi titulo desde el test_view2{% endblock %}
+
+{% block content %}
+    <h1>{{ title|title }}</h1>
+    <p>Mi numero es: {{ my_number }}</p>
+    <p>Mi numero 2 es: {{ my_number2 }}</p>
+    <p>Hoy es: {{ today }}</p>
+    <ul>
+        {% for item in my_list %}
+            <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

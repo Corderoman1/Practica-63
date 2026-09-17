@@ -1,0 +1,10 @@
+{% extends "test_templates/base.html" %}
+
+{% block title %}Detalles del objeto{% endblock %}
+
+{% block content %}
+    <h1>{{ object_title }}</h1>
+    <p>{{ price }}</p>
+    <p>{{ created_at }}</p>
+
+{% endblock %}
