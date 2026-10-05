@@ -43,13 +43,16 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "analytics.apps.AnalyticsConfig",
     "billing.apps.BillingConfig",
-    "carts.apps.CartsConfig",
+    "carts.apps.CartsConfig",   
     "products.apps.ProductsConfig",
     "addresses.apps.AddressesConfig",
     "order.apps.OrderConfig",
     "accounts.apps.AccountsConfig",
-    "forms_test.apps.FormsTestConfig", #<----------
+    "forms_test.apps.FormsTestConfig", 
     "test_templates.apps.TestTemplatesConfig",
+    "api.apps.ApiConfig", 
+    "rest_framework", 
+    "rest_examples.apps.RestExamplesConfig",
     
 ]
 

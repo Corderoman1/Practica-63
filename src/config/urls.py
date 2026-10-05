@@ -28,6 +28,8 @@ urlpatterns = [
     path("accounts/", include("accounts.urls")),
     path("home/", include("forms_test.urls")),
     path("test_templates/", include("test_templates.urls")),
+    path("api/", include("api.urls")),
+    path("rest_examples/", include("rest_examples.urls")), #<-----
 ]
 if not settings.TESTING:
     urlpatterns = [
