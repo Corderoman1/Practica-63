@@ -85,6 +85,13 @@ default_loaders = [
     "django.template.loaders.app_directories.Loader",
 ]
 
+REST_FRAMEWORK = {
+    'DEFAULT_RENDERER_CLASSES': [
+        'rest_framework.renderers.JSONRenderer',
+        # 'rest_framework.renderers.BrowsableAPIRenderer',
+    ]
+}
+
 cached_loaders = [("django.template.loaders.cached.Loader", default_loaders)]
 
 TEMPLATES = [

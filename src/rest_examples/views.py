@@ -2,7 +2,8 @@ from django.shortcuts import get_object_or_404, render
 from rest_framework import views, status
 from rest_framework.response import Response
 from .serializers import products_samples_restSerializer
-from rest_framework import viewsets
+from rest_framework import viewsets, generics
+from .pagination import ProductPagination, ProductLOPagination, ProductCursorPagination
 from .models import products_samples_rest
 # Create your views here.
 
@@ -79,3 +80,9 @@ class TestViewSet(viewsets.ViewSet):
         queryset = get_object_or_404(products_samples_rest, pk=pk)
         queryset.delete()
         return Response({"mensaje": "Registro eliminado correctamente"})
+
+
+class TestViewSet(generics.ListAPIView):
+    queryset = products_samples_rest.objects.all()
+    pagination_class = ProductCursorPagination
+    serializer_class = products_samples_restSerializer
